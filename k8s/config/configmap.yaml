@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: web-app-ns
+data:
+  APP_ENV: "local-k8s"
+  WELCOME_MSG: "Deployed via structured K8s architecture on Mac!"
