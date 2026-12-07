@@ -28,3 +28,20 @@ A practical, production-structured Kubernetes project featuring a containerized 
    ```bash
    kubectl port-forward svc/web-app-service 8080:80 -n web-app-ns
    ```
+
+## Helm Deployment (Recommended)
+
+- `helm/web-app/` — Reusable Helm chart with RBAC (`ServiceAccount`, `Role`) and `NetworkPolicy`
+
+1. Install or upgrade the release:
+   ```bash
+   helm upgrade --install my-app ./helm/web-app -n web-app-ns --create-namespace
+   ```
+2. Roll back to a previous revision:
+   ```bash
+   helm rollback my-app 1 -n web-app-ns
+   ```
+3. Uninstall the release:
+   ```bash
+   helm uninstall my-app -n web-app-ns && kubectl delete ns web-app-ns
+   ```
