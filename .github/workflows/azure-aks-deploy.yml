@@ -1,0 +1,26 @@
+name: Deploy Helm Chart to Azure AKS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-to-aks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Set AKS context
+        uses: azure/aks-set-context@v4
+        with:
+          resource-group: rg-k8s-demo
+          cluster-name: aks-k8s-demo
+
+      - name: Deploy with Helm
+        run: |
+          helm upgrade --install my-app ./helm/web-app --create-namespace
