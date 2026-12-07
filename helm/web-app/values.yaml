@@ -1,0 +1,28 @@
+namespace: web-app-ns
+
+replicaCount: 2
+
+image:
+  repository: k8s-demo-app
+  tag: v1
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+config:
+  appEnv: "helm-production"
+  welcomeMsg: "Deployed cleanly via Helm Chart!"
+
+secret:
+  dbPassword: "SuperSecretPassword123!"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
